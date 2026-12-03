@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoàng Thị Trà My — Giáo viên tiếng Nga · tiếng Anh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap&subset=vietnamese,cyrillic" rel="stylesheet">
+<style>
+  /* ===== Bảng màu ===== */
+  :root{
+    --paper:#faf4e8; --paper2:#f3e9d6; --ink:#2b2420; --muted:#6f625a;
+    --wine:#8e2a2f; --blue:#2f5d8c; --gold:#b8894a; --line:#e2d4bc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Montserrat',system-ui,sans-serif; color:var(--ink);
+    background:#e9dfcc radial-gradient(circle at 20% 10%,#f1e7d4 0,transparent 60%);
+    min-height:100vh; padding:32px 16px; line-height:1.55;
+  }
+  .poster{
+    position:relative; max-width:860px; margin:0 auto; background:var(--paper);
+    border-radius:6px; overflow:hidden;
+    box-shadow:0 2px 4px rgba(60,40,20,.08),0 18px 50px rgba(60,40,20,.18);
+  }
+  /* sọc ba màu mảnh trên đầu poster (trắng–xanh–đỏ) */
+  .poster::before{content:"";display:block;height:6px;
+    background:linear-gradient(90deg,#fff 0 33.3%,var(--blue) 33.3% 66.6%,var(--wine) 66.6%)}
+  .inner{padding:44px 56px 40px}
+
+  /* ===== Nút ngôn ngữ ===== */
+  .lang{position:absolute;top:22px;right:24px;display:flex;gap:4px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;font:600 12px 'Montserrat';letter-spacing:.08em;
+    color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
+  .lang button.on{background:var(--wine);color:#fff}
+
+  /* ===== Đầu trang ===== */
+  header{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center}
+  .avatar{width:230px;height:230px;border-radius:50%;object-fit:cover;
+    border:6px solid #fff;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(80,50,20,.18)}
+  .eyebrow{font:600 12px 'Montserrat';letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:'Playfair Display',serif;font-weight:700;font-size:46px;line-height:1.1;
+    margin:8px 0 12px;color:var(--ink)}
+  .role{font-size:16px;font-weight:500;color:var(--blue)}
+  .motto{margin-top:18px;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;
+    color:var(--wine);padding-left:14px;border-left:3px solid var(--wine)}
+  .flags{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+
+  .flags>span{display:inline-flex;align-items:center;gap:6px}
+  .flag{display:inline-block;width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .flag.ru{background:linear-gradient(#fff 0 33.3%,#0039a6 33.3% 66.6%,#d52b1e 66.6%)}
+  .flag.vn{background:#da251d radial-gradient(circle at 50% 52%,#ffcd00 0 3px,transparent 3.5px)}
+  .flag.gb{background:
+    linear-gradient(#c8102e,#c8102e) center/100% 3px no-repeat,
+    linear-gradient(#c8102e,#c8102e) center/3px 100% no-repeat,
+    linear-gradient(#fff,#fff) center/100% 6px no-repeat,
+    linear-gradient(#fff,#fff) center/6px 100% no-repeat,#012169}
+
+  /* ===== Điểm nổi bật ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 34px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 12px;text-align:center}
+  .stat b{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--wine);line-height:1.1}
+  .stat span{display:block;margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
+
+  /* ===== Hai cột nội dung ===== */
+  .cols{display:grid;grid-template-columns:1.15fr 1fr;gap:40px}
+  h2{font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin-bottom:16px;
+    display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .timeline{list-style:none;position:relative;padding-left:20px}
+  .timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .timeline li{position:relative;margin-bottom:13px;font-size:13.5px}
+  .timeline li::before{content:"";position:absolute;left:-20px;top:6px;width:10px;height:10px;border-radius:50%;
+    background:var(--paper);border:2px solid var(--blue)}
+  .timeline li.key::before{background:var(--wine);border-color:var(--wine)}
+  .timeline .y{display:block;font-weight:600;font-size:12px;letter-spacing:.06em;color:var(--blue)}
+
+  .services{display:grid;gap:10px}
+  .svc{display:flex;gap:12px;align-items:flex-start;background:var(--paper2);border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .svc i{font-style:normal;font-size:20px;line-height:1.2;flex:none}
+
+  /* ===== Liên hệ ===== */
+  footer{margin-top:34px;background:var(--ink);color:#f5ecdd;border-radius:12px;padding:22px 26px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer .cta{font-family:'Playfair Display',serif;font-size:20px}
+  footer .cta small{display:block;font-family:'Montserrat';font-size:12.5px;color:#cbbfae;margin-top:4px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;
+    padding:11px 18px;border-radius:999px}
+  .btn.call{background:var(--wine);color:#fff}
+  .btn.zalo{background:#0068ff;color:#fff}
+  .phone{font-weight:600;letter-spacing:.04em}
+
+  /* ===== Điện thoại ===== */
+  @media (max-width:760px){
+    body{padding:0}
+    .poster{border-radius:0}
+    .inner{padding:64px 22px 28px}
+    header{grid-template-columns:1fr;text-align:center;gap:20px}
+    .avatar{margin:0 auto;width:190px;height:190px}
+    h1{font-size:34px}
+    .motto{border-left:0;padding-left:0}
+    .flags{justify-content:center}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cols{grid-template-columns:1fr;gap:28px}
+    footer{flex-direction:column;text-align:center}
+  }
+  /* ===== In / lưu PDF: gọn trong 1 trang A4 ===== */
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:none;padding:0}
+    .poster{box-shadow:none;border-radius:0;max-width:none;zoom:.86}
+    .lang{display:none}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main class="poster">
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="vi">VI</button><button data-lang="ru">RU</button><button data-lang="en">EN</button>
+  </div>
+
+  <div class="inner">
+    <header>
+      <img class="avatar" src="avatar.jpg" alt="Hoàng Thị Trà My">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow"></div>
+        <h1 data-i18n="name"></h1>
+        <div class="role" data-i18n="role"></div>
+        <p class="motto" data-i18n="motto"></p>
+        <div class="flags"><span><i class="flag ru"></i><span data-i18n="l_ru"></span></span><span><i class="flag gb"></i><span data-i18n="l_en"></span></span><span><i class="flag vn"></i><span data-i18n="l_vi"></span></span></div>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="stat"><b>25+</b><span data-i18n="s1"></span></div>
+      <div class="stat"><b data-i18n="s2b"></b><span data-i18n="s2"></span></div>
+      <div class="stat"><b data-i18n="s3b"></b><span data-i18n="s3"></span></div>
+      <div class="stat"><b data-i18n="s4b"></b><span data-i18n="s4"></span></div>
+    </section>
+
+    <div class="cols">
+      <section>
+        <h2 data-i18n="h_path"></h2>
+        <ul class="timeline">
+          <li><span class="y">1988 – 1993</span><span data-i18n="t1"></span></li>
+          <li class="key"><span class="y">1993</span><span data-i18n="t2"></span></li>
+          <li class="key"><span class="y">1993 – 1998</span><span data-i18n="t3"></span></li>
+          <li class="key"><span class="y">1998</span><span data-i18n="t4"></span></li>
+          <li><span class="y">1999 – 2009</span><span data-i18n="t5"></span></li>
+          <li class="key"><span class="y">2002 – 2003</span><span data-i18n="t6"></span></li>
+          <li><span class="y">2009 – 2011</span><span data-i18n="t7"></span></li>
+          <li><span class="y" data-i18n="t8y"></span><span data-i18n="t8"></span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 data-i18n="h_svc"></h2>
+        <div class="services">
+          <div class="svc"><i>📚</i><span data-i18n="v1"></span></div>
+          <div class="svc"><i>🗣️</i><span data-i18n="v2"></span></div>
+          <div class="svc"><i>👩‍🏫</i><span data-i18n="v3"></span></div>
+          <div class="svc"><i>🤝</i><span data-i18n="v4"></span></div>
+          <div class="svc"><i>🩺</i><span data-i18n="v5"></span></div>
+          <div class="svc"><i>🌏</i><span data-i18n="v6"></span></div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="cta"><span data-i18n="cta"></span><small data-i18n="cta2"></small></div>
+      <div class="btns">
+        <a class="btn call" id="callBtn">📞 <span class="phone" id="phoneText"></span></a>
+        <a class="btn zalo" id="zaloBtn" target="_blank" rel="noopener">💬 Zalo</a>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<script>
+/* ====== SỬA SỐ ĐIỆN THOẠI / ZALO Ở DÒNG DƯỚI ĐÂY ====== */
+const PHONE = "0905 979 369";
+/* ======================================================= */
+
+const I18N = {
+  vi:{
+    eyebrow:"Giáo viên ngoại ngữ",
+    name:"Hoàng Thị Trà My",
+    role:"Giáo viên tiếng Nga · tiếng Anh · tiếng Việt cho người Nga",
+    motto:"“Dạy bằng cả trái tim — học bằng niềm vui.”",
+    l_ru:"Tiếng Nga", l_en:"Tiếng Anh", l_vi:"Tiếng Việt cho người Nga",
+    s1:"năm kinh nghiệm giảng dạy",
+    s2b:"Giải Nhì", s2:"HSG toàn quốc môn tiếng Nga, 1993",
+    s3b:"Thủ khoa", s3:"ĐH Sư phạm Huế, song ngữ Nga–Anh, 1998",
+    s4b:"Pushkin", s4:"Tu nghiệp tại Viện tiếng Nga Pushkin, 2002–2003",
+    h_path:"Quá trình học tập & công tác",
+    t1:"Học sinh chuyên tiếng Nga, trường Quốc Học Huế",
+    t2:"Giải Nhì học sinh giỏi toàn quốc môn tiếng Nga lớp 12, được tuyển thẳng vào ĐH Sư phạm Huế",
+    t3:"Sinh viên ĐH Sư phạm Huế. Năm 1997, là 1 trong 5 đại diện sinh viên Việt Nam dự Festival Thanh niên và Sinh viên Thế giới tại La Habana, Cuba",
+    t4:"Tốt nghiệp thủ khoa loại Giỏi, chuyên ngành song ngữ Nga–Anh",
+    t5:"Giảng viên tiếng Nga, Trường Đại học Quy Nhơn",
+    t6:"Tu nghiệp tiếng Nga tại Viện tiếng Nga Pushkin, Moskva",
+    t7:"Giảng viên tiếng Anh, Trường Đại học Đông Á, Đà Nẵng",
+    t8y:"2011 – nay",
+    t8:"Dạy tiếng Anh, tiếng Nga cho người Việt Nam và dạy tiếng Việt cho người Nga trên nền tảng ngôn ngữ Nga",
+    h_svc:"Lớp học của cô",
+    v1:"<b>Tiếng Nga từ cơ bản đến nâng cao</b>, lộ trình theo trình độ từng học viên",
+    v2:"<b>Luyện phát âm và ngữ điệu chuẩn</b>, sửa lỗi chi tiết từng âm",
+    v3:"<b>Lớp nhỏ, ưu tiên kèm 1-1</b>, thời gian linh hoạt theo nguyện vọng học viên",
+    v4:"<b>Gặp gỡ người bản xứ</b>, tổ chức giao lưu thực tế khi học viên có nhu cầu",
+    v5:"<b>Từ vựng chuyên ngành</b> y khoa và du lịch",
+    v6:"<b>Tiếng Việt cho người Nga</b>, giảng giải bằng tiếng Nga",
+    cta:"Đăng ký học thử & tư vấn lộ trình",
+    cta2:"Gọi điện hoặc nhắn Zalo cho cô"
+  },
+  ru:{
+    eyebrow:"Преподаватель иностранных языков",
+    name:"Хоанг Тхи Тра Ми",
+    role:"Русский · английский · вьетнамский язык для русскоговорящих",
+    motto:"«Учить с душой — учиться с радостью».",
+    l_ru:"Русский", l_en:"Английский", l_vi:"Вьетнамский для русскоговорящих",
+    s1:"лет преподавательского опыта",
+    s2b:"II место", s2:"Национальная олимпиада по русскому языку, 1993",
+    s3b:"Лучшая", s3:"выпускница Педагогического университета Хюэ, 1998",
+    s4b:"Пушкин", s4:"Стажировка в Институте русского языка им. А. С. Пушкина, 2002–2003",
+    h_path:"Образование и карьера",
+    t1:"Ученица специализированного класса русского языка, школа Куокхок (Хюэ)",
+    t2:"II место на Национальной олимпиаде школьников по русскому языку (выпускной класс); зачислена без экзаменов в Педагогический университет Хюэ",
+    t3:"Студентка Педагогического университета Хюэ. В 1997 году — одна из пяти представителей студенчества Вьетнама на Всемирном фестивале молодёжи и студентов в Гаване (Куба)",
+    t4:"Окончила университет первой в выпуске с высокими оценками; специальность «русский и английский языки»",
+    t5:"Преподаватель русского языка, Университет Куинён",
+    t6:"Стажировка в Государственном институте русского языка им. А. С. Пушкина, Москва",
+    t7:"Преподаватель английского языка, Университет Донг А, Дананг",
+    t8y:"2011 – наст. время",
+    t8:"Преподаёт английский и русский языки вьетнамцам, а также вьетнамский язык русскоговорящим — с объяснениями на русском",
+    h_svc:"Занятия",
+    v1:"<b>Русский язык с нуля до продвинутого уровня</b> — программа под уровень каждого ученика",
+    v2:"<b>Постановка произношения и интонации</b>, подробная работа над каждым звуком",
+    v3:"<b>Малые группы, приоритет — индивидуальные занятия</b>, гибкое расписание",
+    v4:"<b>Встречи с носителями языка</b> — живое общение по желанию учеников",
+    v5:"<b>Профессиональная лексика</b>: медицина и туризм",
+    v6:"<b>Вьетнамский язык для русскоговорящих</b> с объяснениями на русском",
+    cta:"Пробный урок и консультация",
+    cta2:"Позвоните или напишите в Zalo"
+  },
+  en:{
+    eyebrow:"Language teacher",
+    name:"Hoang Thi Tra My",
+    role:"Russian · English · Vietnamese for Russian speakers",
+    motto:"“Teach with heart — learn with joy.”",
+    l_ru:"Russian", l_en:"English", l_vi:"Vietnamese for Russian speakers",
+    s1:"years of teaching experience",
+    s2b:"2nd Prize", s2:"National Russian Language Olympiad, 1993",
+    s3b:"Top", s3:"graduate, Hue University of Education, 1998",
+    s4b:"Pushkin", s4:"Training at the Pushkin State Russian Language Institute, 2002–2003",
+    h_path:"Education & career",
+    t1:"Specialised Russian-language student, Quoc Hoc High School, Hue",
+    t2:"Second Prize in the National Russian Language Competition (Grade 12); admitted directly to Hue University of Education",
+    t3:"Student at Hue University of Education. In 1997, one of five delegates representing Vietnamese students at the World Festival of Youth and Students in Havana, Cuba",
+    t4:"Graduated top of the class with honours, bilingual Russian–English programme",
+    t5:"Lecturer in Russian, Quy Nhon University",
+    t6:"Professional training at the Pushkin State Russian Language Institute, Moscow",
+    t7:"Lecturer in English, Dong A University, Da Nang",
+    t8y:"2011 – present",
+    t8:"Teaching English and Russian to Vietnamese learners, and Vietnamese to Russian speakers, explained in Russian",
+    h_svc:"Lessons",
+    v1:"<b>Russian from beginner to advanced</b>, tailored to each learner's level",
+    v2:"<b>Pronunciation & intonation coaching</b>, sound by sound",
+    v3:"<b>Small classes, one-to-one preferred</b>, scheduled around you",
+    v4:"<b>Meet native speakers</b>, real conversation sessions on request",
+    v5:"<b>Specialised vocabulary</b> for medicine and tourism",
+    v6:"<b>Vietnamese for Russian speakers</b>, explained in Russian",
+    cta:"Book a trial lesson",
+    cta2:"Call or message on Zalo"
+  }
+};
+
+const digits = PHONE.replace(/\D/g,"");
+document.getElementById("phoneText").textContent = PHONE;
+document.getElementById("callBtn").href = "tel:" + digits;
+document.getElementById("zaloBtn").href = "https://zalo.me/" + digits;
+
+function setLang(l){
+  const d = I18N[l] || I18N.vi;
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.innerHTML = d[el.dataset.i18n] ?? ""; });
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
+  try { localStorage.setItem("lang", l); } catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+let saved = "vi"; try { saved = localStorage.getItem("lang") || "vi"; } catch(e){}
+setLang(saved);
+</script>
+</body>
+</html>
